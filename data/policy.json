@@ -1,0 +1,35 @@
+{
+  "policy_version": "2026.1-sample",
+  "return_window_days": {
+    "electronics": 15,
+    "apparel": 30,
+    "accessories": 30,
+    "home": 30
+  },
+  "non_returnable_categories": ["perishables"],
+  "reasons": {
+    "defective": {"label": "item is defective / not working", "fault": true},
+    "damaged": {"label": "item arrived damaged", "fault": true},
+    "wrong_item": {"label": "wrong item received", "fault": true},
+    "not_as_described": {"label": "item not as described", "fault": true},
+    "size_fit": {"label": "size or fit issue", "fault": false},
+    "changed_mind": {"label": "changed my mind", "fault": false},
+    "other": {"label": "other reason", "fault": false}
+  },
+  "fees": {
+    "return_shipping_fee": 50.0,
+    "restocking_fee_pct": {"electronics": 15, "apparel": 0, "accessories": 0, "home": 0}
+  },
+  "refund": {
+    "method": "original payment method",
+    "business_days": "5-7 business days after the item passes inspection"
+  },
+  "pickup": {"days_after_request": 2},
+  "warranty_hint": "For defective electronics outside the return window, the manufacturer warranty may still apply; keep your invoice and contact the brand's service centre.",
+  "summary_lines": [
+    "Return window: electronics 15 days, apparel/accessories/home 30 days from delivery.",
+    "Defective, damaged, wrong or not-as-described items: free pickup and a full refund or a free exchange.",
+    "Size/fit or change-of-mind returns: Rs 50 return shipping fee is deducted from refunds; electronics also carry a 15% restocking fee. Exchanges are free (subject to stock).",
+    "Final-sale items and perishables cannot be returned."
+  ]
+}

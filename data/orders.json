@@ -1,0 +1,77 @@
+{
+  "_comment": "Synthetic orders for Phase I. Reference date for tests is 2026-11-30.",
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "customer": "Asha Verma",
+      "status": "delivered",
+      "delivered_on": "2026-11-25",
+      "payment_method": "UPI",
+      "items": [
+        {"sku": "SKU-H100", "name": "Wireless Headphones", "category": "electronics", "price": 2999.0, "final_sale": false, "exchange_in_stock": true, "returned": false},
+        {"sku": "SKU-C200", "name": "Phone Case", "category": "accessories", "price": 499.0, "final_sale": false, "exchange_in_stock": true, "returned": false}
+      ]
+    },
+    {
+      "order_id": "ORD-1002",
+      "customer": "Rohan Mehta",
+      "status": "delivered",
+      "delivered_on": "2026-11-10",
+      "payment_method": "Credit Card",
+      "items": [
+        {"sku": "SKU-S300", "name": "Bluetooth Speaker", "category": "electronics", "price": 3499.0, "final_sale": false, "exchange_in_stock": true, "returned": false}
+      ]
+    },
+    {
+      "order_id": "ORD-1003",
+      "customer": "Neha Iyer",
+      "status": "delivered",
+      "delivered_on": "2026-09-01",
+      "payment_method": "Debit Card",
+      "items": [
+        {"sku": "SKU-J400", "name": "Blue Jeans", "category": "apparel", "price": 1799.0, "final_sale": false, "exchange_in_stock": true, "returned": false}
+      ]
+    },
+    {
+      "order_id": "ORD-1004",
+      "customer": "Karan Singh",
+      "status": "delivered",
+      "delivered_on": "2026-11-27",
+      "payment_method": "UPI",
+      "items": [
+        {"sku": "SKU-B500", "name": "Clearance Backpack", "category": "accessories", "price": 999.0, "final_sale": true, "exchange_in_stock": false, "returned": false}
+      ]
+    },
+    {
+      "order_id": "ORD-1005",
+      "customer": "Meera Nair",
+      "status": "shipped",
+      "delivered_on": null,
+      "payment_method": "Net Banking",
+      "items": [
+        {"sku": "SKU-L600", "name": "Laptop Stand", "category": "electronics", "price": 1599.0, "final_sale": false, "exchange_in_stock": true, "returned": false}
+      ]
+    },
+    {
+      "order_id": "ORD-1006",
+      "customer": "Vikram Rao",
+      "status": "delivered",
+      "delivered_on": "2026-11-20",
+      "payment_method": "UPI",
+      "items": [
+        {"sku": "SKU-T700", "name": "Cotton T-Shirt", "category": "apparel", "price": 799.0, "final_sale": false, "exchange_in_stock": false, "returned": false},
+        {"sku": "SKU-W800", "name": "Water Bottle", "category": "home", "price": 399.0, "final_sale": false, "exchange_in_stock": true, "returned": true}
+      ]
+    },
+    {
+      "order_id": "ORD-1007",
+      "customer": "Divya Pillai",
+      "status": "delivered",
+      "delivered_on": "2026-11-22",
+      "payment_method": "Credit Card",
+      "items": [
+        {"sku": "SKU-P900", "name": "Protein Powder", "category": "perishables", "price": 1899.0, "final_sale": false, "exchange_in_stock": true, "returned": false}
+      ]
+    }
+  ]
+}
