@@ -173,6 +173,41 @@ def test_n12_cancel_after_submission_does_not_deny_the_return(chat):
     assert len(chat.bot.returns.list_returns()) == 1
 
 
+def test_n13_mentioning_my_phone_keeps_the_chosen_item(chat):
+    chat("return the headphones from ORD-1001")
+    reply = chat("they don't connect to my phone")
+    assert chat.state.sku == "SKU-H100" and "item changed" not in reply
+
+
+def test_n14_negated_reason_and_refund(chat):
+    chat("ORD-1001 headphones are not damaged, I just changed my mind")
+    assert chat.state.reason == "changed_mind"
+    chat("start over")
+    chat("ORD-1001 phone case is damaged")
+    chat("I don't want a refund")
+    assert chat.state.reason == "damaged"
+
+
+def test_n15_corrected_order_id_in_one_message(chat):
+    chat("ORD-1002 no wait ORD-1001 headphones defective")
+    assert chat.state.order_id == "ORD-1001"
+
+
+def test_n16_unsure_or_question_is_not_taken_as_reason(chat):
+    chat("ORD-1001 phone case")
+    for text in ["i don't know", "hmm let me think", "what colours do you have"]:
+        reply = chat(text)
+        assert chat.state.reason is None and "reason" in reply, text
+
+
+def test_n17_item_not_in_order_is_not_silently_replaced(chat):
+    reply = chat("return the headphones from ORD-1002, defective")
+    assert "isn't part of order ORD-1002" in reply
+    assert chat.state.sku is None and "Which item" in reply
+    chat("the speaker")
+    assert chat.state.sku == "SKU-S300"
+
+
 # ------------------------------------------------------------------- unit tests
 def test_nlu_order_id_extraction():
     assert nlu.extract_order_id("my order is ord 1001 please") == ("ORD-1001", None)

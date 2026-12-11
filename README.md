@@ -19,7 +19,7 @@ PYTHONPATH=src ASSISTANT_TODAY=2026-11-30 python3 -m uvicorn returns_assistant.a
 curl -X POST localhost:8000/chat -H 'content-type: application/json' \
      -d '{"session_id":"demo","message":"return ORD-1001 headphones, they are defective"}'
 
-# Tests (26) and the five scenario transcripts
+# Tests (33) and the five scenario transcripts
 python3 -m pytest -q
 python3 scripts/run_scenarios.py          # add --md for Markdown (see docs/transcripts.md)
 ```

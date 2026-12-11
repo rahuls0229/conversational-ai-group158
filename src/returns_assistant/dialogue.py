@@ -118,6 +118,7 @@ class ReturnsAssistant:
         if ex.invalid_order_id:
             notes.append(nlg.invalid_order_id(ex.invalid_order_id))
 
+        loaded = False
         if ex.order_id and ex.order_id != state.order_id:
             try:
                 order = self.orders.get_order(ex.order_id)
@@ -127,6 +128,7 @@ class ReturnsAssistant:
                 return nlg.service_error("look up your order")
             else:
                 state.order_id, state.order = order["order_id"], order
+                loaded = True
                 state.sku = None
                 state.resolution = None
                 if len(order["items"]) == 1:
@@ -134,8 +136,15 @@ class ReturnsAssistant:
 
         matches = []
         if state.order:
-            matches = nlu.match_items(text, state.order["items"], awaiting_item=(was == AWAIT_ITEM))
-            if len(matches) == 1 and matches[0]["sku"] != state.sku:
+            # once an item is chosen, only its main noun can switch it
+            strict = state.sku is not None and not loaded
+            matches = nlu.match_items(text, state.order["items"], awaiting_item=(was == AWAIT_ITEM),
+                                      strict=strict)
+            if not matches and self._names_other_item(text, state.order):
+                notes.append(nlg.item_not_in_order(state.order["order_id"]))
+                if loaded:
+                    state.sku = None  # don't silently pick the only item in the order
+            elif len(matches) == 1 and matches[0]["sku"] != state.sku:
                 state.sku = matches[0]["sku"]
                 state.resolution = None
             elif len(matches) > 1 and state.sku is None:
@@ -144,7 +153,7 @@ class ReturnsAssistant:
         reason = ex.reason
         if (reason is None and was == AWAIT_REASON and state.item and len(text) >= 4
                 and ex.resolution is None and ex.order_id is None and not matches
-                and not ex.yes and not ex.no):
+                and not ex.yes and not ex.no and not ex.unclear):
             reason = "other"
         if reason:
             state.reason = reason
@@ -160,6 +169,12 @@ class ReturnsAssistant:
                 prev = before["resolution"]
                 state.resolution = prev if prev and decision.option(prev) else None
         return None
+
+    def _names_other_item(self, text: str, order: dict) -> bool:
+        """True if the user named a product that exists in the catalogue but not in this order."""
+        skus = {i["sku"] for i in order["items"]}
+        others = [i for i in self.orders.all_items() if i["sku"] not in skus]
+        return bool(nlu.match_items(text, others, strict=True))
 
     def _change_summary(self, before: dict, before_labels: dict, state: DialogueState) -> str:
         after, after_labels = state.slots(), self._labels(state)
@@ -229,7 +244,7 @@ class ReturnsAssistant:
 
     def _after_done(self, state: DialogueState, text: str, ex: nlu.Extraction) -> str:
         # The return already exists here, so never reply as if nothing was created.
-        if "cancel" in text.lower():
+        if "cancel" in text.lower() or (ex.cancel and ex.has_return_words):
             return nlg.cannot_cancel(state.return_id)
         if ex.cancel:
             return nlg.goodbye()
