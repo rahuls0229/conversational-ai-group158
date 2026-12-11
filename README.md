@@ -46,11 +46,14 @@ user text -> nlu.parse (intents + slots) -> dialogue (state update, validation, 
 | `src/returns_assistant/policy.py` | Deterministic policy engine: return windows, final-sale/non-returnable rules, fees, refund/exchange options. |
 | `src/returns_assistant/services.py` | Mock back end: `OrderService` (lookup) and `ReturnService` (write, returns `RET-YYYYMMDD-NNNN`), with failure injection. |
 | `src/returns_assistant/nlg.py` | Templated responses; all numbers/IDs come from policy and service results, so nothing is invented. |
-| `src/returns_assistant/cli.py`, `api.py` | Interfaces. |
+| `src/returns_assistant/cli.py`, `api.py`, `app.py` | Interfaces: terminal chat, FastAPI service, Streamlit chat page. |
 
 Design choices: a rule-based NLU and template NLG keep behaviour deterministic and testable and prevent the
 assistant from inventing data or claiming actions it did not perform. A hosted LLM for extraction/phrasing is
 a planned Phase II extension.
+
+Diagrams: [docs/architecture.png](docs/architecture.png) (components and data flow) and
+[docs/dialogue_states.png](docs/dialogue_states.png) (dialogue state machine).
 
 ## Sample data
 
@@ -77,6 +80,9 @@ a planned Phase II extension.
 Full transcripts: [docs/transcripts.md](docs/transcripts.md). Negative/edge tests (service errors, malformed
 ID, empty/gibberish/overlong input, out-of-scope, already returned, declined confirmation) are in
 `tests/test_assistant.py`.
+
+BITS Prayogshala run (repository cloned from GitHub, `33 passed`, Streamlit page for S1-S5):
+[docs/screenshots/](docs/screenshots/).
 
 ## Known limitations
 
