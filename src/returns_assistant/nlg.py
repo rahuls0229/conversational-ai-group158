@@ -57,6 +57,10 @@ def ask_item(order: dict) -> str:
     return "\n".join(lines)
 
 
+def item_not_in_order(order_id: str) -> str:
+    return "That item isn't part of order %s." % order_id
+
+
 def ambiguous_item(matches: List[dict]) -> str:
     names = " / ".join(m["name"] for m in matches)
     return ("That could refer to more than one item (%s). I can handle one item per return "
@@ -105,6 +109,11 @@ def policy_answer(policy: P.ReturnPolicy, refund_time_only: bool) -> str:
         r = policy.rules["refund"]
         return "Refunds go to your %s within %s." % (r["method"], r["business_days"])
     return "Here is our returns policy:\n" + "\n".join("  - " + s for s in policy.summary())
+
+
+def cannot_cancel(return_id: str) -> str:
+    return ("Your return %s has already been created, and I can't cancel it from this chat. "
+            "Please contact customer support if you need it cancelled." % return_id)
 
 
 def after_done(return_id: str) -> str:

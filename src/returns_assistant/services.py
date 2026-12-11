@@ -49,6 +49,10 @@ class OrderService:
             self._orders = {o["order_id"]: o for o in json.load(f)["orders"]}
         self.fail_lookups = 0  # failure injection: next N lookups raise ServiceError
 
+    def all_items(self) -> List[dict]:
+        """Every item in the catalogue, used to tell when a named item isn't in the order."""
+        return [copy.deepcopy(i) for o in self._orders.values() for i in o["items"]]
+
     def get_order(self, order_id: str) -> dict:
         if self.fail_lookups > 0:
             self.fail_lookups -= 1

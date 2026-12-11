@@ -1,9 +1,11 @@
 """Scenario, negative/edge and unit tests. Expected values come from data/*.json and the pinned date 2026-11-30."""
 from datetime import date
 
-from returns_assistant import nlu
+from returns_assistant import ReturnsAssistant, nlu
 from returns_assistant import policy as P
 from returns_assistant.services import OrderService, ServiceError
+
+TODAY = date(2026, 11, 30)
 
 
 # ---------------------------------------------------------------- scenario tests
@@ -149,6 +151,63 @@ def test_n10_double_return_blocked_after_success(chat):
     assert len(chat.bot.returns.list_returns()) == 1
 
 
+def test_n11_only_a_clear_yes_submits():
+    for text, submitted in [("ok wait, don't submit yet", False), ("sure, but not now", False),
+                            ("correct the reason please", False), ("please", False),
+                            ("yes please", True), ("ok go ahead", True)]:
+        b = ReturnsAssistant(today=TODAY)
+        state = b.new_state()
+        b.respond(state, "ORD-1001 headphones defective")
+        b.respond(state, "refund")
+        b.respond(state, text)
+        assert bool(b.returns.list_returns()) == submitted, text
+
+
+def test_n12_cancel_after_submission_does_not_deny_the_return(chat):
+    chat("ORD-1001 headphones defective")
+    chat("refund")
+    chat("yes")
+    reply = chat("cancel the return")
+    assert "RET-20261130-0001" in reply and "can't cancel" in reply
+    assert "No return has been created" not in reply
+    assert len(chat.bot.returns.list_returns()) == 1
+
+
+def test_n13_mentioning_my_phone_keeps_the_chosen_item(chat):
+    chat("return the headphones from ORD-1001")
+    reply = chat("they don't connect to my phone")
+    assert chat.state.sku == "SKU-H100" and "item changed" not in reply
+
+
+def test_n14_negated_reason_and_refund(chat):
+    chat("ORD-1001 headphones are not damaged, I just changed my mind")
+    assert chat.state.reason == "changed_mind"
+    chat("start over")
+    chat("ORD-1001 phone case is damaged")
+    chat("I don't want a refund")
+    assert chat.state.reason == "damaged"
+
+
+def test_n15_corrected_order_id_in_one_message(chat):
+    chat("ORD-1002 no wait ORD-1001 headphones defective")
+    assert chat.state.order_id == "ORD-1001"
+
+
+def test_n16_unsure_or_question_is_not_taken_as_reason(chat):
+    chat("ORD-1001 phone case")
+    for text in ["i don't know", "hmm let me think", "what colours do you have"]:
+        reply = chat(text)
+        assert chat.state.reason is None and "reason" in reply, text
+
+
+def test_n17_item_not_in_order_is_not_silently_replaced(chat):
+    reply = chat("return the headphones from ORD-1002, defective")
+    assert "isn't part of order ORD-1002" in reply
+    assert chat.state.sku is None and "Which item" in reply
+    chat("the speaker")
+    assert chat.state.sku == "SKU-S300"
+
+
 # ------------------------------------------------------------------- unit tests
 def test_nlu_order_id_extraction():
     assert nlu.extract_order_id("my order is ord 1001 please") == ("ORD-1001", None)
@@ -185,3 +244,20 @@ def test_order_service_raises_on_injected_failure():
     except ServiceError:
         pass
     assert svc.get_order("ORD-1001")["order_id"] == "ORD-1001"
+
+
+def test_nlu_negations_and_last_order_id():
+    assert nlu.extract_reason("they are not damaged, I just changed my mind") == "changed_mind"
+    assert nlu.extract_reason("the headphones isn't working") == "defective"
+    assert nlu.extract_reason("I don't want a refund") is None
+    assert nlu.parse("I do not want to return it anymore").cancel
+    assert nlu.extract_order_id("ORD-1002 no wait ORD-1001") == ("ORD-1001", None)
+
+
+def test_nlu_item_match_uses_main_noun():
+    items = OrderService().get_order("ORD-1001")["items"]
+    names = lambda text, **kw: [i["name"] for i in nlu.match_items(text, items, **kw)]
+    assert names("they don't connect to my phone", strict=True) == []
+    assert names("headphones won't pair with my phone") == ["Wireless Headphones"]
+    assert names("the phone case") == ["Phone Case"]
+
