@@ -107,6 +107,11 @@ def policy_answer(policy: P.ReturnPolicy, refund_time_only: bool) -> str:
     return "Here is our returns policy:\n" + "\n".join("  - " + s for s in policy.summary())
 
 
+def cannot_cancel(return_id: str) -> str:
+    return ("Your return %s has already been created, and I can't cancel it from this chat. "
+            "Please contact customer support if you need it cancelled." % return_id)
+
+
 def after_done(return_id: str) -> str:
     return ("Your return %s has already been created. Say 'new return' if you'd like to "
             "return another item." % return_id)

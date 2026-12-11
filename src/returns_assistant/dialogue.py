@@ -97,7 +97,7 @@ class ReturnsAssistant:
 
         changed = state.slots() != before
         if was == AWAIT_CONFIRM and not changed and not notes:
-            if ex.yes and not ex.no:
+            if ex.confirm:
                 return self._execute(state)
             if ex.no and ex.resolution is None and ex.reason is None:
                 state.awaiting = AWAIT_CHANGE
@@ -228,6 +228,11 @@ class ReturnsAssistant:
         return nlg.success(record, state.order, self._reason_label(state.reason))
 
     def _after_done(self, state: DialogueState, text: str, ex: nlu.Extraction) -> str:
+        # The return already exists here, so never reply as if nothing was created.
+        if "cancel" in text.lower():
+            return nlg.cannot_cancel(state.return_id)
+        if ex.cancel:
+            return nlg.goodbye()
         if ex.restart or ex.order_id or (ex.has_return_words and not ex.thanks):
             state.reset_return()
             return self._handle(state, text)

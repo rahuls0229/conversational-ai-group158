@@ -1,9 +1,11 @@
 """Scenario, negative/edge and unit tests. Expected values come from data/*.json and the pinned date 2026-11-30."""
 from datetime import date
 
-from returns_assistant import nlu
+from returns_assistant import ReturnsAssistant, nlu
 from returns_assistant import policy as P
 from returns_assistant.services import OrderService, ServiceError
+
+TODAY = date(2026, 11, 30)
 
 
 # ---------------------------------------------------------------- scenario tests
@@ -146,6 +148,28 @@ def test_n10_double_return_blocked_after_success(chat):
     chat("yes")
     reply = chat("return ORD-1001 headphones again, defective")
     assert "already has a return" in reply
+    assert len(chat.bot.returns.list_returns()) == 1
+
+
+def test_n11_only_a_clear_yes_submits():
+    for text, submitted in [("ok wait, don't submit yet", False), ("sure, but not now", False),
+                            ("correct the reason please", False), ("please", False),
+                            ("yes please", True), ("ok go ahead", True)]:
+        b = ReturnsAssistant(today=TODAY)
+        state = b.new_state()
+        b.respond(state, "ORD-1001 headphones defective")
+        b.respond(state, "refund")
+        b.respond(state, text)
+        assert bool(b.returns.list_returns()) == submitted, text
+
+
+def test_n12_cancel_after_submission_does_not_deny_the_return(chat):
+    chat("ORD-1001 headphones defective")
+    chat("refund")
+    chat("yes")
+    reply = chat("cancel the return")
+    assert "RET-20261130-0001" in reply and "can't cancel" in reply
+    assert "No return has been created" not in reply
     assert len(chat.bot.returns.list_returns()) == 1
 
 

@@ -40,6 +40,11 @@ _EXCHANGE = re.compile(r"exchange|replace|swap", _FLAGS)
 
 _YES = re.compile(r"^\W*(yes|yep|yeah|yup|sure|ok|okay|confirm(ed)?|correct|go ahead|proceed|"
                   r"please do|do it|sounds good|that'?s right)\b", _FLAGS)
+# Used at the confirmation step: the whole message has to be a plain yes,
+# so replies like "ok wait, don't submit yet" don't place the return.
+_AGREE = (r"(?:yes|yep|yeah|yup|sure|ok|okay|confirm(?:ed)?|correct|go ahead|proceed|"
+          r"please do|do it|submit(?: it)?|sounds good|that'?s right)")
+_CONFIRM = re.compile(r"\W*%s(?:\W+(?:%s|please|thanks|thank you))*\W*" % (_AGREE, _AGREE), _FLAGS)
 _NO = re.compile(r"^\W*(no|nope|nah|not yet|don'?t|wait|hold on)\b", _FLAGS)
 _GREETING = re.compile(r"^\W*(hi|hello|hey|good (morning|afternoon|evening))\b", _FLAGS)
 _THANKS = re.compile(r"\b(thanks?|thank you|thx)\b", _FLAGS)
@@ -73,6 +78,7 @@ class Extraction:
     reason: Optional[str] = None
     resolution: Optional[str] = None
     yes: bool = False
+    confirm: bool = False
     no: bool = False
     greeting: bool = False
     thanks: bool = False
@@ -137,6 +143,7 @@ def parse(text: str, awaiting: str = "") -> Extraction:
     ex.reason = extract_reason(text)
     ex.resolution = extract_resolution(text)
     ex.yes = bool(_YES.search(text))
+    ex.confirm = bool(_CONFIRM.fullmatch(text))
     ex.no = bool(_NO.search(text))
     ex.greeting = bool(_GREETING.search(text))
     ex.thanks = bool(_THANKS.search(text))
