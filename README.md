@@ -15,11 +15,11 @@ pip install -r requirements.txt
 PYTHONPATH=src ASSISTANT_TODAY=2026-11-30 python3 -m returns_assistant.cli
 
 # Or run the HTTP API (POST /chat, GET /health)
-PYTHONPATH=src python3 -m uvicorn returns_assistant.api:app --port 8000
+PYTHONPATH=src ASSISTANT_TODAY=2026-11-30 python3 -m uvicorn returns_assistant.api:app --port 8000
 curl -X POST localhost:8000/chat -H 'content-type: application/json' \
      -d '{"session_id":"demo","message":"return ORD-1001 headphones, they are defective"}'
 
-# Tests (24) and the five scenario transcripts
+# Tests (26) and the five scenario transcripts
 python3 -m pytest -q
 python3 scripts/run_scenarios.py          # add --md for Markdown (see docs/transcripts.md)
 ```
