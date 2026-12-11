@@ -97,6 +97,15 @@ security hardening and AgentOps (not implemented in Phase I).
 
 ## Team / ownership (fill in)
 
+| Member | Registration no. | GitHub |
+|---|---|---|
+| Suvradip Paul | 2025AA05044 | [suvradip-bits](https://github.com/suvradip-bits) |
+| Rahul Shelke | 2025AA05484 | [rahuls0229](https://github.com/rahuls0229) |
+| Rahul Mugada | 2025AA05610 | |
+| Sachidananda | 2025AA05391 | |
+
+Module owners (fill in the member for each module):
+
 | Member | Reg. No. | Module | Files | Commits |
 |---|---|---|---|---|
 | 1 | | NLU | `nlu.py` | |
