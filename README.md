@@ -14,6 +14,9 @@ pip install -r requirements.txt
 # Chat in the terminal
 PYTHONPATH=src ASSISTANT_TODAY=2026-11-30 python3 -m returns_assistant.cli
 
+# Or a browser chat page (Streamlit, http://localhost:8501)
+python3 -m streamlit run app.py
+
 # Or run the HTTP API (POST /chat, GET /health)
 PYTHONPATH=src ASSISTANT_TODAY=2026-11-30 python3 -m uvicorn returns_assistant.api:app --port 8000
 curl -X POST localhost:8000/chat -H 'content-type: application/json' \
@@ -94,5 +97,3 @@ security hardening and AgentOps (not implemented in Phase I).
 | 2 | | Dialogue manager and state | `dialogue.py`, `state.py` | |
 | 3 | | Policy engine and mock services | `policy.py`, `services.py`, `data/` | |
 | 4 | | Interfaces, NLG and tests | `nlg.py`, `cli.py`, `api.py`, `tests/` | |
-
-AI assistance: this scaffold was generated with GitHub Copilot and must be reviewed, understood and adapted by the team (disclose in the report).
