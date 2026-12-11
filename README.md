@@ -95,7 +95,7 @@ BITS Prayogshala run (repository cloned from GitHub, `33 passed`, Streamlit page
 LLM-assisted extraction and phrasing, retrieval over a longer policy document, evaluation harness,
 security hardening and AgentOps (not implemented in Phase I).
 
-## Team / ownership (fill in)
+## Team / ownership
 
 | Member | Registration no. | GitHub |
 |---|---|---|
