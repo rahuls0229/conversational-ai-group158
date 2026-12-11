@@ -209,3 +209,20 @@ def test_order_service_raises_on_injected_failure():
     except ServiceError:
         pass
     assert svc.get_order("ORD-1001")["order_id"] == "ORD-1001"
+
+
+def test_nlu_negations_and_last_order_id():
+    assert nlu.extract_reason("they are not damaged, I just changed my mind") == "changed_mind"
+    assert nlu.extract_reason("the headphones isn't working") == "defective"
+    assert nlu.extract_reason("I don't want a refund") is None
+    assert nlu.parse("I do not want to return it anymore").cancel
+    assert nlu.extract_order_id("ORD-1002 no wait ORD-1001") == ("ORD-1001", None)
+
+
+def test_nlu_item_match_uses_main_noun():
+    items = OrderService().get_order("ORD-1001")["items"]
+    names = lambda text, **kw: [i["name"] for i in nlu.match_items(text, items, **kw)]
+    assert names("they don't connect to my phone", strict=True) == []
+    assert names("headphones won't pair with my phone") == ["Wireless Headphones"]
+    assert names("the phone case") == ["Phone Case"]
+
