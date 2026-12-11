@@ -104,16 +104,15 @@ security hardening and AgentOps (not implemented in Phase I).
 | Rahul Mugada | 2025AA05610 | |
 | Sachidananda | 2025AA05391 | |
 
-Module owners (from the commit history; rows without a name still need an owner):
+Module owners (from the commit history):
 
 | Member | Reg. No. | Module | Files | Commits |
 |---|---|---|---|---|
 | 1 - Suvradip Paul | 2025AA05044 | NLU | `nlu.py` | [833430e](https://github.com/rahuls0229/conversational-ai-group158/commit/833430e), [85de2d9](https://github.com/rahuls0229/conversational-ai-group158/commit/85de2d9) |
-| 2 - to assign | | Dialogue manager and state | `dialogue.py`, `state.py` | |
-| 3 - to assign | | Policy engine and mock services | `policy.py`, `services.py`, `data/` | |
+| 2 - Rahul Shelke | 2025AA05484 | Dialogue manager and state | `dialogue.py`, `state.py` | [07876ba](https://github.com/rahuls0229/conversational-ai-group158/commit/07876ba) |
+| 3 - Rahul Shelke | 2025AA05484 | Policy engine and mock services | `policy.py`, `services.py`, `data/` | [07876ba](https://github.com/rahuls0229/conversational-ai-group158/commit/07876ba) |
 | 4 - Rahul Shelke | 2025AA05484 | Interfaces, NLG and tests | `nlg.py`, `cli.py`, `api.py`, `app.py`, `tests/` | [07876ba](https://github.com/rahuls0229/conversational-ai-group158/commit/07876ba), [153fefb](https://github.com/rahuls0229/conversational-ai-group158/commit/153fefb) |
 
 Suvradip's pull request [#1](https://github.com/rahuls0229/conversational-ai-group158/pull/1) also changed
 `dialogue.py`, `nlg.py`, `services.py` and `tests/` (commits [85de2d9](https://github.com/rahuls0229/conversational-ai-group158/commit/85de2d9)
-and [3dde3e7](https://github.com/rahuls0229/conversational-ai-group158/commit/3dde3e7)). Rahul Mugada (2025AA05610) and
-Sachidananda (2025AA05391) take rows 2 and 3 once they commit to those modules.
+and [3dde3e7](https://github.com/rahuls0229/conversational-ai-group158/commit/3dde3e7)).
